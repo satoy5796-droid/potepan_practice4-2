@@ -1,0 +1,643 @@
+/* 全体調整 */
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  color: #333;
+  background-color: #f8f9fa;
+}
+
+/* ヘッダー全体のレイアウト */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  height: 70px;
+  background-color: #000;
+  color: #fff;
+}
+
+header a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.header-logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.header-menu {
+  display: flex;
+  align-items: center;
+  gap: 15px; 
+  margin-left: auto; 
+}
+
+.header-menu a.btn {
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: opacity 0.3s;
+}
+
+/* アイコン画像 */
+.header-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border :1px solid #fff;
+  object-fit: cover;
+}
+
+/* ユーザーメニューの親要素 */
+.user-menu {
+  position: relative;
+  cursor: pointer;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.user-info:hover {
+  background-color: #333;
+}
+
+/* ドロップダウン本体（初期状態は非表示） */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  background-color: white;
+  border: 1px solid #ddd;
+  list-style: none;
+  padding: 10px 0;
+  width: 150px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #333;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #f5f5f5;
+}
+
+/* showクラスがついた時に表示する */
+.dropdown-menu.show {
+  display: block;
+}
+
+/* ドロップダウンメニューの文字色を黒に修正 */
+.dropdown-menu a {
+  color: #333 !important;
+}
+
+.profile-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.profile-card {
+  background: #fff;
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 30px;
+}
+
+.profile-icon-large {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eee;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.info-item {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 10px;
+}
+
+.info-item label {
+  display: block;
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.info-item p {
+  font-size: 18px;
+  margin: 0;
+}
+
+.edit-btn {
+  display: block;
+  text-align: center;
+  background-color: #38a1db;
+  color: #fff;
+  padding: 12px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-top: 30px;
+}
+
+.reserve-btn {
+  display: block;
+  text-align: center;
+  background-color: #38a1db;
+  color: #fff;
+  padding: 12px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-top: 30px;
+}
+
+.back-link-text {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  color: #666;
+  text-decoration: none;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* 画像アップロードボタンの装飾 */
+.image-upload-field {
+  margin-top: 10px;
+  margin-bottom: 25px;
+}
+
+.upload-label {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: #eee;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.file-input {
+  display: block;
+  margin: 10px auto;
+}
+
+/* フォーム要素 */
+.form-item {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box; /* 余白を含めた幅計算 */
+}
+
+.info-item p {
+  font-size: 18px;
+  margin: 0;
+  color: #333;
+  
+  /* --- 枠からはみ出さないための設定 --- */
+  white-space: pre-wrap;    /* 改行や空白を維持しつつ、枠の端で自動改行する */
+  overflow-wrap: break-word; /* 長い英単語やURLなどがきても強制的に改行する */
+  word-break: break-all;     /* どんな文字列でも枠内で折り返す */
+  line-height: 1.6;          /* 行間を少し広げると読みやすくなります */
+}
+
+
+.form-input:focus, .form-textarea:focus {
+  border-color: #38a1db;
+  outline: none;
+  box-shadow: 0 0 5px rgba(56, 161, 219, 0.2);
+}
+
+/* 保存ボタン（表示画面のedit-btnを再利用） */
+.edit-btn {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.reserve-btn {
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.edit-btn:hover {
+  background-color: #2a8cc4;
+}
+
+.reserve-btn:hover {
+  background-color: #2a8cc4;
+}
+
+.top-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.top-title {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* 日付入力欄全体をクリック可能にする */
+input[type="date"].form-input {
+  position: relative;
+  cursor: pointer;
+}
+
+/* カレンダーを呼び出すアイコンを入力欄全体に広げて透明にする */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  background: transparent;
+  color: transparent;
+}
+
+
+/* 検索フォーム */
+.top-search-form {
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.search-inputs {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.input-group {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 画面幅が500px以下になった時の微調整 */
+@media (max-width: 500px) {
+  .search-inputs {
+    flex-direction: column; /* 完全に縦一列にする */
+    gap: 15px;
+  }
+  
+  .top-search-form {
+    padding: 20px; /* 余白を少し削る */
+  }
+}
+
+.input-group label {
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.top-select, .top-input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.top-search-btn {
+  background-color: #38a1db;
+  color: #fff;
+  border: none;
+  padding: 15px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* エリアリンク */
+.area-links-section {
+  margin-top: 60px;
+}
+
+.area-title {
+  font-size: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.area-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.area-card {
+  text-decoration: none;
+  background-color: #333; /* 落ち着いたトーン */
+  color: #fff !important;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.area-card:hover {
+  transform: translateY(-5px);
+  opacity: 0.9;
+}
+
+.city-name {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+
+/* 施設一覧用のスタイル */
+.rooms-index-container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.rooms-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.rooms-table th, .rooms-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+.rooms-table th {
+  background-color: #f8f9fa;
+  font-weight: bold;
+}
+
+.room-thumb {
+  width: 100px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.room-link {
+  color: #38a1db;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.room-link:hover {
+  text-decoration: underline;
+}
+
+.room-intro-cell {
+  color: #666;
+  font-size: 14px;
+}
+
+/* テーブルを包む親要素の設定 */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;          /* 横方向のはみ出しをスクロール可能にする */
+  -webkit-overflow-scrolling: touch; /* スマホでのスクロールを滑らかにする */
+  margin-bottom: 1rem;
+  border: 1px solid #ddd;    /* 枠線をつけて表の範囲を分かりやすくする */
+}
+
+/* テーブル自体の設定 */
+.rooms-table {
+  min-width: 800px; /* 画面がこれより狭くなっても、表自体の形を崩さない（重要） */
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap; /* セル内の文字を無理に改行させず、横に広げる */
+}
+
+/* 施設紹介（長い文章）があるセルだけは適度に改行を許す設定 */
+.room-intro-cell {
+  white-space: normal; 
+  min-width: 250px;
+}
+
+
+/* 操作列のスタイル */
+.action-cell {
+  position: relative;
+  text-align: center;
+}
+
+.room-dropdown-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 10px;
+  color: #666;
+}
+
+.room-dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 10px;
+  top: 40px;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 10;
+  list-style: none;
+  padding: 5px 0;
+  min-width: 100px;
+  border-radius: 4px;
+}
+
+.room-dropdown-menu.show {
+  display: block;
+}
+
+.room-dropdown-menu li a {
+  display: block;
+  padding: 8px 15px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+}
+
+.room-dropdown-menu li a:hover {
+  background-color: #f5f5f5;
+}
+
+.text-danger {
+  color: #d9534f !important;
+}
+
+
+/* 施設詳細用の画像スタイル */
+.room-show-image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  object-fit: cover;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+/* 宿泊料金の数字を少し強調 */
+.info-item p {
+  font-weight: 500;
+}
+
+/* 詳細画面上部のボタンエリア */
+.room-show-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* 戻るボタン（控えめなグレー） */
+.btn-back-top {
+  text-decoration: none;
+  color: #666;
+  font-size: 14px;
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #fff;
+  transition: background 0.3s;
+}
+
+.btn-back-top:hover {
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+/* 編集ボタン（青色） */
+.btn-edit-top {
+  text-decoration: none;
+  background-color: #38a1db;
+  color: #fff !important;
+  font-size: 14px;
+  padding: 6px 15px;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.btn-edit-top:hover {
+  background-color: #2a8cc4;
+}
+
+
+/* エラーメッセージのスタイル */
+.error-messages {
+  background-color: #fce4e4;
+  border: 1px solid #fcc2c2;
+  color: #cc0033;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.error-messages ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* フラッシュメッセージの共通スタイル */
+.flash {
+  padding: 15px 20px;
+  margin: 20px auto;
+  max-width: 600px; /* カードの幅に合わせる */
+  border-radius: 4px;
+  font-weight: bold;
+  text-align: center;
+  list-style: none;
+}
+
+/* 成功時 (notice) - 緑系 */
+.flash-notice {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+/* 警告・エラー時 (alert) - 赤系 */
+.flash-alert {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+
+
+/* フッタースタイル */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #f1f1f1;
+  color: #666;
+  font-size: 14px;
+  border-top: 1px solid #ddd;
+  margin-top: auto; /* コンテンツが少なくても下に配置するため */
+}

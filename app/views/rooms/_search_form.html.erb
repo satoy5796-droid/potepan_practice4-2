@@ -1,0 +1,14 @@
+<%= form_with url: search_rooms_path, method: :get, local: true, class: "top-search-form" do |f| %>
+  <div class="search-inputs">
+    <div class="input-group">
+      <%= f.label :area, "エリア" %>
+      <%= f.select :area, ["東京", "大阪", "京都", "札幌"], { selected: params[:area], include_blank: "どこへ行きますか？" }, class: "top-select" %>
+    </div>
+    
+    <div class="input-group">
+      <%= f.label :keyword, "キーワード" %>
+      <%= f.text_field :keyword, value: params[:keyword], placeholder: "施設名・施設詳細", class: "top-input" %>
+    </div>
+  </div>
+  <%= f.submit "再検索する", class: "top-search-btn" %>
+<% end %>

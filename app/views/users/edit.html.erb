@@ -1,0 +1,41 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <h2 class="profile-title">アカウント編集</h2>
+
+    <%= form_with model: @user, local: true, class: "profile-form" do |f| %>
+      
+      <%# エラーメッセージ表示 %>
+      <% if @user.errors.any? %>
+        <div class="error-messages">
+          <ul>
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="profile-info-section">
+        <div class="form-item">
+          <%= f.label :email, "メールアドレス", class: "form-label" %>
+          <%= f.email_field :email, class: "form-input" %>
+        </div>
+
+        <div class="form-item">
+          <%= f.label :password, "新しいパスワード（変更する場合のみ）", class: "form-label" %>
+          <%= f.password_field :password, class: "form-input", placeholder: "6文字以上" %>
+        </div>
+
+        <div class="form-item">
+          <%= f.label :password_confirmation, "パスワード確認", class: "form-label" %>
+          <%= f.password_field :password_confirmation, class: "form-input", placeholder: "再度入力してください" %>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <%= f.submit "保存", class: "edit-btn" %>
+        <%= link_to "戻る", user_path(@user), class: "back-link-text" %>
+      </div>
+    <% end %>
+  </div>
+</div>

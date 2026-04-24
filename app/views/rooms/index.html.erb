@@ -1,0 +1,57 @@
+<div class="rooms-index-container">
+  <h2 class="section-title">登録済み施設一覧</h2>
+  <div class="table-responsive">
+    <table class="rooms-table">
+      <thead>
+        <tr>
+          <th>施設画像</th>
+          <th>施設名</th>
+          <th>紹介文</th>
+          <th>宿泊料金（/日）</th>
+          <th>作成日</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @rooms.each do |room| %>
+          <tr>
+            <td class="room-img-cell">
+              <% if room.room_image.attached? %>
+                <%= image_tag room.room_image, class: "room-thumb" %>
+              <% else %>
+                <img src="https://rails-02-sample.herokuapp.com/assets/room/default-image-4e0ac6b8d01335b5b22fe6586af13644ae51dddb6aeabf35b9174e80f13cd09d.png" class="room-thumb">
+              <% end %>
+            </td>
+            <td class="room-name-cell">
+              <%= link_to room.name, room_path(room), class: "room-link" %>
+            </td>
+            <td class="room-intro-cell">
+              <%= truncate(room.introduction, length: 50) %>
+            </td>
+            <td class="room-price-cell">
+              ¥<%= number_with_delimiter(room.price) %>
+            </td>
+            <td class="room-date-cell">
+              <%# 要件：yyyy/mm/dd 形式で表示 %>
+              <%= room.created_at.strftime("%Y/%m/%d") %>
+            </td>
+
+            <%# 操作用ドロップダウン %>
+            <td class="action-cell">
+              <div class="room-dropdown">
+                <button class="room-dropdown-btn" onclick="toggleRoomMenu(this)">︙</button>
+                <ul class="room-dropdown-menu">
+                  <li><%= link_to "編集", edit_room_path(room) %></li>
+                  <li>
+                    <%= link_to "削除", room_path(room), 
+                        data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" }, 
+                        class: "text-danger" %>
+                  </li>
+                </ul>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

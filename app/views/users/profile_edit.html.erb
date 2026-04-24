@@ -1,0 +1,50 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <h2 class="profile-title">プロフィール編集</h2>
+
+    <%= form_with model: @user, scope: :user, url: profile_user_path(current_user), method: :patch, local: true, class: "profile-form" do |f| %>
+      
+      <%# --- ここからエラーメッセージ表示を追加 --- %>
+      <% if @user.errors.any? %>
+        <div class="error-messages">
+          <ul>
+            <% @user.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+      <%# --- ここまで --- %>
+
+      <%# 画像プレビューエリア %>
+      <div class="profile-image-section text-center">
+        <% if current_user.icon_image.attached? %>
+          <%= image_tag @user.icon_image, class: "profile-icon-large" %>
+        <% else %>
+          <img src="https://rails-02-sample.herokuapp.com/assets/common/default-avatar-7a6cbfd7993e89f24bfc888f4a035a83c6f1428b8bdc47eed9095f2799a40153.png" class="profile-icon-large">
+        <% end %>
+        
+        <div class="image-upload-field">
+          <%= f.file_field :icon_image, class: "file-input" %>
+        </div>
+      </div>
+
+      <div class="profile-info-section">
+        <div class="form-item">
+          <%= f.label :name, "名前", class: "form-label" %>
+          <%= f.text_field :name, class: "form-input", placeholder: "名前を入力してください" %>
+        </div>
+
+        <div class="form-item">
+          <%= f.label :introduction, "自己紹介", class: "form-label" %>
+          <%= f.text_area :introduction, class: "form-textarea", rows: 6, placeholder: "自己紹介文を入力してください" %>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <%= f.submit "変更を保存する", class: "edit-btn" %>
+        <%= link_to "キャンセル", profile_show_user_path(current_user), class: "back-link-text" %>
+      </div>
+    <% end %>
+  </div>
+</div>

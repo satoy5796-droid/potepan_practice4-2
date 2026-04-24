@@ -16,8 +16,21 @@
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
+  <body style="display: flex; flex-direction: column; min-height: 100vh;">
+  <%= render 'layouts/header' %>
+  
+  <main style="flex: 1;">
+    <% if notice %>
+      <p class="flash flash-notice"><%= notice %></p>
+    <% end %>
 
-  <body>
+    <% if alert %>
+      <p class="flash flash-alert"><%= alert %></p>
+    <% end %>
     <%= yield %>
-  </body>
+  </main>
+
+  <%= render 'layouts/footer' %>
+</body>
+
 </html>
