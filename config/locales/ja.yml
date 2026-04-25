@@ -1,0 +1,35 @@
+ja:
+  # モデル名の日本語化
+  activerecord:
+    models:
+      user: "ユーザー"
+      room: "施設"
+      reservation: "予約"
+    # カラム名の日本語化
+    attributes:
+      user:
+        name: "名前"
+        email: "メールアドレス"
+        password: "パスワード"
+        password_confirmation: "パスワード確認"
+      room:
+        name: "施設名"
+        introduction: "施設詳細"
+        price: "料金"
+        address: "住所"
+        room_image: "施設画像"
+      reservation:
+        start_date: "チェックイン"
+        end_date: "チェックアウト"
+        person_count: "人数"
+  # エラーメッセージの共通日本語化
+  errors:
+    format: "%{attribute}%{message}"
+    messages:
+      blank: "を入力してください"
+      too_short: "は%{count}文字以上で入力してください"
+      confirmation: "と一致しません"
+      taken: "はすでに存在します"
+      not_a_number: "は数値で入力してください"
+      greater_than_or_equal_to: "は%{count}以上の値にしてください"
+      not_before_today: "は今日以降の日付を選択してください"

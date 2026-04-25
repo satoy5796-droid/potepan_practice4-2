@@ -1,0 +1,33 @@
+<div class="rooms-index-container">
+  <%# 検索フォームを呼び出し %>
+  <div class="mb-5">
+    <%= render 'search_form' %>
+  </div>
+    <h2 class="section-title">検索結果（<%= @count %>件）</h2>
+    <div class="table-responsive">
+    <table class="rooms-table">
+      <thead>
+        <tr>
+          <th>施設名</th>
+          <th>住所</th>
+          <th>施設詳細</th>
+          <th>宿泊料金（/日）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @rooms.each do |room| %>
+          <tr>
+            <td><%= link_to room.name, room_path(room), class: "room-link" %></td>
+            <td><%= room.address %></td>
+            <td><%= truncate(room.introduction, length: 100) %></td>
+            <td>¥<%= number_with_delimiter(room.price) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-4">
+    <%= link_to "トップへ戻る", root_path, class: "back-link-text" %>
+  </div>
+</div>

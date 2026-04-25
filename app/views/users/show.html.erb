@@ -1,0 +1,24 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <h2 class="profile-title">アカウント情報</h2>
+
+    <div class="profile-content">
+      <div class="profile-info-section">
+        <div class="info-item">
+          <label>メールアドレス</label>
+          <p><%= @user.email %></p>
+        </div>
+
+        <div class="info-item">
+          <label>パスワード</label>
+          <p>*********</p>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <%= link_to "アカウント情報を編集する", edit_user_path(@user), class: "edit-btn" %>
+        <%= link_to "プロフィール情報へ", profile_show_user_path(current_user), class: "back-link-text" %>
+      </div>
+    </div>
+  </div>
+</div>

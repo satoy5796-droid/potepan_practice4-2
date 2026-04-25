@@ -1,0 +1,32 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <h2 class="profile-title">プロフィール</h2>
+
+    <div class="profile-content">
+      <div class="profile-image-section">
+        <% if @user.icon_image.attached? %>
+          <%= image_tag @user.icon_image, class: "profile-icon-large" %>
+        <% else %>
+          <img src="https://rails-02-sample.herokuapp.com/assets/common/default-avatar-7a6cbfd7993e89f24bfc888f4a035a83c6f1428b8bdc47eed9095f2799a40153.png" class="profile-icon-large">
+        <% end %>
+      </div>
+
+      <div class="profile-info-section">
+        <div class="info-item">
+          <label>名前</label>
+          <p><%= @user.name %></p>
+        </div>
+
+        <div class="info-item">
+          <label>自己紹介</label>
+          <p><%= simple_format(@user.introduction.presence || "自己紹介は未登録です。") %></p>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <%= link_to "プロフィールを編集する", profile_user_path(current_user), class: "edit-btn" %>
+        <%= link_to "アカウント情報へ", user_path(@user), class: "back-link-text" %>
+      </div>
+    </div>
+  </div>
+</div>

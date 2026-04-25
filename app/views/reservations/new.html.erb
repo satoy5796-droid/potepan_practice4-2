@@ -1,0 +1,46 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <h2 class="profile-title">宿泊予約</h2>
+
+    <div class="room-preview mb-4 text-center">
+      <p class="fw-bold">予約対象：<%= @room.name %></p>
+      <p>料金：¥<%= number_with_delimiter(@room.price) %> / 日</p>
+    </div>
+
+    <%= form_with model: @reservation, local: true, class: "profile-form" do |f| %>
+      <%= f.hidden_field :room_id, value: @room.id %>
+
+      <% if @reservation.errors.any? %>
+        <div class="error-messages">
+          <ul>
+            <% @reservation.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="profile-info-section">
+        <div class="form-item">
+          <%= f.label :start_date, "チェックイン", class: "form-label" %>
+          <%= f.date_field :start_date, class: "form-input", min: Date.today %>
+        </div>
+
+        <div class="form-item">
+          <%= f.label :end_date, "チェックアウト", class: "form-label" %>
+          <%= f.date_field :end_date, class: "form-input", min: Date.today %>
+        </div>
+
+        <div class="form-item">
+          <%= f.label :person_count, "人数", class: "form-label" %>
+          <%= f.number_field :person_count, class: "form-input", min: 1 %>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <%= f.submit "予約を確定する", class: "edit-btn" %>
+        <%= link_to "施設詳細へ戻る", room_path(@room), class: "back-link-text" %>
+      </div>
+    <% end %>
+  </div>
+</div>

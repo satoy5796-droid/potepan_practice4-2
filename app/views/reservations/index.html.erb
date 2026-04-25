@@ -1,0 +1,55 @@
+<div class="rooms-index-container">
+  <h2 class="section-title">予約一覧</h2>
+  <div class="table-responsive">
+    <table class="rooms-table">
+      <thead>
+        <tr>
+          <th>施設画像</th>
+          <th>施設名</th>
+          <th>チェックイン</th>
+          <th>チェックアウト</th>
+          <th>宿泊日数</th> <%# 追加 %>
+          <th>合計料金</th> <%# 追加 %>
+          <th>予約確定日時</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @reservations.each do |res| %>
+          <tr>
+            <td>
+              <% if res.room.room_image.attached? %>
+                <%= image_tag res.room.room_image, class: "room-thumb" %>
+              <% else %>
+                <img src="https://rails-02-sample.herokuapp.com/assets/room/default-image-4e0ac6b8d01335b5b22fe6586af13644ae51dddb6aeabf35b9174e80f13cd09d.png" class="room-thumb">
+              <% end %>
+            </td>
+            <td><%= link_to res.room.name, room_path(res.room), class: "room-link" %></td>
+            <td><%= res.start_date.strftime("%Y/%m/%d") %></td>
+            <td><%= res.end_date.strftime("%Y/%m/%d") %></td>
+            <%# 宿泊日数の表示 %>
+            <td><%= (res.end_date - res.start_date).to_i %> 日</td>
+            <%# 合計金額の表示（カンマ区切り） %>
+            <td>¥<%= number_with_delimiter(res.total_price) %></td>
+            <%# 要件：yyyy/mm/dd HH:MM 形式 %>
+            <td><%= res.created_at.strftime("%Y/%m/%d %H:%M") %></td>
+            <td class="action-cell">
+              <div class="room-dropdown">
+                <%# JSで制御するためのボタン（施設一覧と同じクラスを使用） %>
+                <button class="room-dropdown-btn">︙</button>
+                <ul class="room-dropdown-menu">
+                  <%# 再予約：同じ施設IDを渡して予約フォームへ %>
+                  <li><%= link_to "再予約", edit_reservation_path(res) %></li>
+                  <li>
+                    <%= link_to "予約取消", reservation_path(res), 
+                        data: { turbo_method: :delete, turbo_confirm: "この予約を取り消しますか？" }, 
+                        class: "text-danger" %>
+                  </li>
+                </ul>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <%# 上部アクションボタン %>
+    <div class="room-show-header">
+      <%= link_to "← 戻る", :back, class: "btn-back-top" %>
+      
+      <%# 自分が作成した施設の場合のみ編集ボタンを表示 %>
+      <% if @room.user == current_user %>
+        <%= link_to "施設を編集", edit_room_path(@room), class: "btn-edit-top" %>
+      <% end %>
+    </div>
+    <h2 class="profile-title">施設詳細</h2>
+
+    <div class="room-detail-content">
+      <%# 施設画像（未登録時はデフォルト画像を表示） %>
+      <div class="room-image-section text-center mb-4">
+        <% if @room.room_image.attached? %>
+          <%= image_tag @room.room_image, class: "room-show-image" %>
+        <% else %>
+          <img src="https://rails-02-sample.herokuapp.com/assets/room/default-image-4e0ac6b8d01335b5b22fe6586af13644ae51dddb6aeabf35b9174e80f13cd09d.png" class="room-show-image">
+        <% end %>
+      </div>
+
+      <div class="profile-info-section">
+        <div class="info-item">
+          <label>施設名</label>
+          <p><%= @room.name %></p>
+        </div>
+
+        <div class="info-item">
+          <label>施設紹介</label>
+          <p><%= simple_format(@room.introduction) %></p>
+        </div>
+
+        <div class="info-item">
+          <label>宿泊料金（/日）</label>
+          <p>¥<%= number_with_delimiter(@room.price) %></p>
+        </div>
+
+        <div class="info-item">
+          <label>住所</label>
+          <p><%= @room.address %></p>
+        </div>
+        
+        <%# 既存のフォームを削除し、以下を追加 %>
+        <div class="profile-actions">
+          <%= link_to "この施設を予約する", new_reservation_path(room_id: @room.id), class: "reserve-btn" %>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
